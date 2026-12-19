@@ -1,0 +1,119 @@
+{
+  "ChangeSetName": "release-2026-12-19",
+  "ChangeSetId": "arn:aws:cloudformation:ap-south-1:123456789012:changeSet/release-2026-12-19/abc",
+  "StackId": "arn:aws:cloudformation:ap-south-1:123456789012:stack/app-stack/def",
+  "StackName": "app-stack",
+  "Description": "Release candidate",
+  "Status": "CREATE_COMPLETE",
+  "ExecutionStatus": "AVAILABLE",
+  "StatusReason": "",
+  "Tags": [{ "Key": "env", "Value": "prod" }],
+  "Changes": [
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Add",
+        "LogicalResourceId": "AppBucket",
+        "ResourceType": "AWS::S3::Bucket",
+        "Scope": [],
+        "Details": []
+      }
+    },
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Modify",
+        "LogicalResourceId": "WebFunction",
+        "PhysicalResourceId": "web-fn",
+        "ResourceType": "AWS::Lambda::Function",
+        "Replacement": "False",
+        "Scope": ["Properties"],
+        "Details": [
+          {
+            "Target": {
+              "Attribute": "Properties",
+              "Name": "MemorySize",
+              "RequiresRecreation": "Never",
+              "BeforeValue": "128",
+              "AfterValue": "256",
+              "AttributeChangeType": "Modify"
+            },
+            "Evaluation": "Static",
+            "ChangeSource": "DirectModification"
+          }
+        ]
+      }
+    },
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Modify",
+        "LogicalResourceId": "DbInstance",
+        "PhysicalResourceId": "app-db",
+        "ResourceType": "AWS::RDS::DBInstance",
+        "Replacement": "True",
+        "Scope": ["Properties"],
+        "Details": [
+          {
+            "Target": {
+              "Attribute": "Properties",
+              "Name": "DBInstanceIdentifier",
+              "RequiresRecreation": "Always",
+              "BeforeValue": "app-db",
+              "AfterValue": "app-db-v2",
+              "AttributeChangeType": "Modify"
+            },
+            "Evaluation": "Static",
+            "ChangeSource": "DirectModification"
+          }
+        ]
+      }
+    },
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Modify",
+        "LogicalResourceId": "JobQueue",
+        "PhysicalResourceId": "jobs",
+        "ResourceType": "AWS::SQS::Queue",
+        "Replacement": "Conditional",
+        "Scope": ["Properties"],
+        "Details": [
+          {
+            "Target": {
+              "Attribute": "Properties",
+              "Name": "QueueName",
+              "RequiresRecreation": "Conditionally",
+              "BeforeValue": "jobs",
+              "AfterValue": "jobs-v2",
+              "AttributeChangeType": "Modify"
+            },
+            "Evaluation": "Dynamic",
+            "ChangeSource": "ParameterReference"
+          }
+        ]
+      }
+    },
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Remove",
+        "LogicalResourceId": "OldTable",
+        "PhysicalResourceId": "old-table",
+        "ResourceType": "AWS::DynamoDB::Table",
+        "Scope": [],
+        "Details": []
+      }
+    },
+    {
+      "Type": "Resource",
+      "ResourceChange": {
+        "Action": "Dynamic",
+        "LogicalResourceId": "Ping",
+        "ResourceType": "AWS::CloudFormation::WaitConditionHandle",
+        "Scope": [],
+        "Details": []
+      }
+    }
+  ]
+}
