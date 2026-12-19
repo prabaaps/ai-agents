@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log*
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+test
+tf-summary-*.md
+*.md
+!README.md
+Dockerfile
+.dockerignore
+.tf-review.json

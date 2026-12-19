@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "rule_id": "aws-rds-encrypt-instance-storage-data",
+      "long_id": "aws-rds-encrypt-instance-storage-data",
+      "rule_description": "RDS encryption has not been enabled at a DB Instance level.",
+      "severity": "HIGH",
+      "description": "Instance does not have storage encryption enabled.",
+      "resource": "module.database.aws_db_instance.primary",
+      "resolution": "Enable encryption for RDS instances",
+      "location": { "filename": "terraform/modules/database/rds.tf", "start_line": 12, "end_line": 30 }
+    },
+    {
+      "rule_id": "aws-s3-enable-bucket-logging",
+      "rule_description": "S3 Bucket does not have logging enabled.",
+      "severity": "CRITICAL",
+      "description": "Bucket does not have logging enabled",
+      "resource": "aws_s3_bucket.other",
+      "location": { "filename": "terraform/modules/unrelated/main.tf", "start_line": 3, "end_line": 9 }
+    },
+    {
+      "rule_id": "aws-ec2-no-public-ingress-sgr",
+      "rule_description": "An ingress security group rule allows traffic from /0.",
+      "severity": "MEDIUM",
+      "description": "Security group rule allows ingress from public internet.",
+      "resource": "aws_security_group.web",
+      "location": { "filename": "terraform/main.tf", "start_line": 40, "end_line": 52 }
+    },
+    {
+      "rule_id": "aws-s3-specify-public-access-block",
+      "rule_description": "S3 buckets should each define an aws_s3_bucket_public_access_block.",
+      "severity": "LOW",
+      "description": "No public access block so not blocking public acls",
+      "resource": "aws_s3_bucket.legacy",
+      "location": { "filename": "./terraform/modules/legacy/s3.tf", "start_line": 1, "end_line": 6 }
+    },
+    {
+      "rule_id": "aws-cloudwatch-log-group-customer-key",
+      "rule_description": "CloudWatch log groups should be encrypted using CMK.",
+      "severity": "LOW",
+      "description": "Log group is not encrypted with a customer managed key.",
+      "resource": "aws_cloudwatch_log_group.app",
+      "location": { "filename": "terraform/security.tf", "start_line": 5, "end_line": 9 }
+    }
+  ]
+}
